@@ -5,238 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PĀUA · Massaggi a domicilio a Bergamo</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="PĀUA – Rituals of Movement. Massaggi Relax, Profondo e Thai a domicilio a Bergamo e dintorni, su appuntamento.">
+<meta name="description" content="PĀUA – Rituals of Movement. Massaggi Thai, Profondo e Relax su appuntamento, a casa tua, a Bergamo e dintorni.">
+<meta name="theme-color" content="#005369">
 <link rel="icon" href="assets/emblema.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --petrolio:#005B68;
-    --petrolio-scuro:#00434D;
-    --crema:#E8DBC8;
-    --crema-chiaro:#F4EDE3;
-    --acqua:#A9D6CF;
-    --legno:#2B211B;
-    --serif:"Cormorant Garamond", "Garamond", "Times New Roman", serif;
-  }
+  :root{--salvia:#B9C9B5;--laguna:#005B68;--laguna-video:#005369;--laguna-testo:#00434D;--perla:#E8DCC8;--lento:1.4s cubic-bezier(.4,0,.2,1)}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--serif);font-size:20px;line-height:1.55;color:var(--petrolio);background:var(--crema-chiaro);-webkit-font-smoothing:antialiased}
-  img,video{display:block;max-width:100%}
-  a{color:inherit}
-  em{font-style:italic}
+  body{font-family:Bellefair,"Cormorant Garamond",Garamond,serif;font-size:21px;line-height:1.55;color:var(--laguna-testo);background:var(--salvia);-webkit-font-smoothing:antialiased}
+  img,video{display:block}
+  a{color:inherit;text-underline-offset:.35em;text-decoration-thickness:1px}
+  :focus-visible{outline:2px solid currentColor;outline-offset:6px}
+  h1,h2,h3{font-weight:400;line-height:1.2}
+  .riga{display:inline-block}
+  .solo-voce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-  .etichetta{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase}
-  .etichetta::before{content:"• "}
-  h1,h2,h3{font-weight:400;line-height:1.02;letter-spacing:-.01em}
-  h2{font-size:clamp(2.6rem,6vw,4.6rem)}
-  h3{font-size:clamp(2rem,4vw,2.8rem)}
+  /* inizio: da Laguna a Salvia con lo scorrere */
+  .apertura{background:var(--laguna-video)}
+  .js .apertura{background:var(--fondo,var(--laguna-video))}
+  .inizio{position:relative;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center}
+  .inizio video{width:min(72vh,96vw);margin-bottom:12vh;aspect-ratio:1;opacity:var(--logo,1);-webkit-mask-image:radial-gradient(closest-corner,#000 70%,transparent 76%);mask-image:radial-gradient(closest-corner,#000 70%,transparent 76%)}
+  .invito{position:absolute;left:0;right:0;bottom:0;display:grid;justify-items:center;gap:2.4vh;text-align:center;color:var(--perla);opacity:var(--logo,1)}
+  .invito p{animation:entra 1.6s 3.4s ease both}
+  .invito i{display:block;width:1px;height:8vh;background:var(--perla);transform-origin:top;animation:scende 3.2s 4.2s cubic-bezier(.6,0,.3,1) infinite both}
+  @keyframes entra{from{opacity:0}}
+  @keyframes scende{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+  .logo-fermo{margin-bottom:12vh;height:min(50vh,66vw);opacity:var(--logo,1)}
+  .soglia{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:10vh 8vw}
+  .soglia h2{font-size:clamp(2.3rem,5vw,4.4rem);color:var(--perla)}
+  .js .soglia h2{color:var(--laguna);opacity:var(--frase,0)}
 
-  /* barra */
-  .barra{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;transition:background .4s, box-shadow .4s}
-  .barra.piena{background:rgba(0,91,104,.96);box-shadow:0 1px 0 rgba(232,219,200,.15)}
-  .barra img{height:34px;width:auto;opacity:0;transition:opacity .4s}
-  .barra.piena img{opacity:1}
-  .barra nav{display:flex;gap:28px;align-items:center}
-  .barra nav a{color:var(--crema);text-decoration:none;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase}
-  .barra nav a.link-sec{opacity:.85}
-  @media (max-width:760px){.barra nav a.link-sec{display:none}}
+  /* rituali: una foto alla volta */
+  .rituali{display:grid;grid-template-columns:1fr 46vw;min-height:100vh;min-height:100svh}
+  .scena{grid-column:2;grid-row:1;position:relative;overflow:hidden;background:#2b231d}
+  .scena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity var(--lento),transform 7s ease-out}
+  .scena img.viva{opacity:1;transform:none}
+  .nomi{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;padding:12vh 5vw 12vh clamp(32px,9vw,150px)}
+  .nomi button{display:block;font:inherit;font-size:clamp(3rem,6.4vw,6rem);line-height:1.15;color:var(--laguna);background:none;border:0;padding:.08em 0;cursor:pointer;text-align:left;opacity:.62;transition:opacity .8s,transform var(--lento)}
+  @media (hover:hover){.nomi button:hover{opacity:1}}
+  .nomi button[aria-expanded=true]{opacity:1;transform:translateX(.18em)}
+  .riga-testo{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .9s cubic-bezier(.4,0,.2,1),opacity .9s,visibility .9s}
+  .riga-testo>p{overflow:hidden;padding-left:.9em}
+  .aperto .riga-testo{grid-template-rows:1fr;visibility:visible;opacity:1}
+  .aperto .riga-testo>p{padding-bottom:1em}
+  .nota{margin-top:9vh}
 
-  .bottone{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:12px 30px;font-size:.82rem;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s}
-  .bottone.crema{color:var(--crema)}
-  .bottone.crema:hover{background:var(--crema);color:var(--petrolio)}
-  .bottone.petrolio{color:var(--petrolio)}
-  .bottone.petrolio:hover{background:var(--petrolio);color:var(--crema)}
+  /* alessia */
+  .chi{display:grid;grid-template-columns:46vw 1fr;min-height:115vh}
+  .chi img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+  .chi>div{display:flex;flex-direction:column;justify-content:center;padding:12vh clamp(32px,8vw,130px)}
+  .chi h2{font-size:clamp(2.1rem,3.7vw,3.5rem);color:var(--laguna);max-width:11em;margin-bottom:32px}
+  .chi p{max-width:31ch}
 
-  /* intro */
-  .intro{min-height:100svh;background:#005369;color:var(--crema);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:90px 5vw 50px;text-align:center}
-  .intro video{width:min(72vh,86vw);aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(closest-corner,#000 70%,transparent 100%);mask-image:radial-gradient(closest-corner,#000 70%,transparent 100%)}
-  .intro p{font-size:1.25rem;max-width:30ch}
-  .intro .sotto{font-style:italic;color:var(--acqua)}
+  .contatto{background:var(--laguna);color:var(--perla);text-align:center;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:14vh 8vw 5vh}
+  .prenota{font-size:clamp(2.3rem,5vw,4.4rem);line-height:1.25;text-decoration:none;background:linear-gradient(currentColor,currentColor) 50% 100%/0 1px no-repeat;transition:background-size var(--lento)}
+  .prenota:hover,.prenota:focus-visible{background-size:100% 1px}
+  .contatto .primo{margin-top:auto}
+  .contatto small{margin-top:auto;font-size:.8rem;letter-spacing:.06em}
 
-  /* foto segnaposto (in attesa delle originali) */
-  .foto{position:relative;background:
-      radial-gradient(120% 90% at 30% 20%, rgba(232,219,200,.22), transparent 60%),
-      linear-gradient(160deg,#5b4636 0%,#2b211b 70%);
-    color:rgba(232,219,200,.7);display:flex;align-items:flex-end;padding:18px;min-height:320px;overflow:hidden}
-  .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .foto span{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;border:1px dashed rgba(232,219,200,.4);padding:6px 10px}
-  .foto.verde{background:radial-gradient(100% 80% at 70% 10%, rgba(169,214,207,.25), transparent 60%),linear-gradient(170deg,#3e4a3a 0%,#1f2620 75%)}
+  /* prenota sempre a portata di mano, tranne all'inizio e alla fine */
+  .fisso{position:fixed;right:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,36px);z-index:5;padding:11px 24px;background:var(--laguna);color:var(--perla);text-decoration:none;letter-spacing:.04em;transition:opacity .6s,visibility .6s}
+  .js .fisso{opacity:0;visibility:hidden}
+  .js .fisso.visibile{opacity:1;visibility:visible}
 
-  /* chi sono */
-  .sezione{padding:clamp(80px,12vw,150px) 6vw}
-  .chi{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,6vw,90px);align-items:center;max-width:1200px;margin:0 auto}
-  .chi .foto{aspect-ratio:4/5}
-  .chi h2{margin:18px 0 28px}
-  .chi p+p{margin-top:16px}
-  .chi .firma{margin-top:30px;font-style:italic;font-size:1.4rem}
-  @media (max-width:860px){.chi{grid-template-columns:1fr}}
+  .js .appare{opacity:0;transform:translateY(18px);transition:opacity 1.6s ease,transform 1.6s ease}
+  .js .appare.vista{opacity:1;transform:none}
 
-  /* rituali */
-  .rituali{background:var(--petrolio);color:var(--crema)}
-  .rituali .testa{text-align:center;max-width:720px;margin:0 auto clamp(50px,8vw,90px)}
-  .rituali .testa h2{margin:18px 0 20px}
-  .rituali .testa p{color:var(--acqua);font-size:1.25rem}
-  .griglia{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1240px;margin:0 auto}
-  .rituale .foto{aspect-ratio:4/5;min-height:0}
-  .rituale .etichetta{display:block;margin:26px 0 12px;color:var(--acqua)}
-  .rituale h3{margin-bottom:14px}
-  .rituale p{opacity:.92}
-  @media (max-width:900px){.griglia{grid-template-columns:1fr;max-width:520px}}
-
-  /* spazio */
-  .spazio{display:grid;grid-template-columns:1.2fr 1fr;min-height:80vh;background:var(--legno);color:var(--crema)}
-  .spazio .foto{min-height:420px}
-  .spazio .testo{padding:clamp(60px,8vw,110px) 6vw;display:flex;flex-direction:column;justify-content:center;gap:20px}
-  .spazio .testo p{opacity:.9}
-  @media (max-width:860px){.spazio{grid-template-columns:1fr}}
-
-  /* passi */
-  .passi .testa{text-align:center;margin-bottom:clamp(50px,7vw,80px)}
-  .passi .testa h2{margin-top:18px}
-  .lista-passi{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:1100px;margin:0 auto;counter-reset:p}
-  .passo{text-align:center;padding:0 10px}
-  .passo .num{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;opacity:.75}
-  .passo h3{margin:14px 0 12px;font-size:clamp(1.8rem,3vw,2.3rem)}
-  .passo .linea{width:1px;height:46px;background:var(--petrolio);opacity:.35;margin:0 auto 18px}
-  .passi .chiusura{text-align:center;margin-top:clamp(60px,8vw,90px)}
-  .passi .chiusura h3{margin-bottom:10px}
-  .passi .chiusura p{margin-bottom:30px}
-  @media (max-width:760px){.lista-passi{grid-template-columns:1fr}}
-
-  /* contatto */
-  .contatto{background:var(--petrolio);color:var(--crema);text-align:center;padding:clamp(80px,11vw,130px) 6vw 60px}
-  .contatto .emblema{width:150px;margin:0 auto 34px}
-  .contatto h2{margin-bottom:18px}
-  .contatto .dati{margin:26px 0 38px;color:var(--acqua)}
-  .contatto .piede{margin-top:90px;display:flex;flex-direction:column;align-items:center;gap:18px}
-  .contatto .piede img{width:min(320px,70vw)}
-  .contatto .piede small{font-size:.8rem;letter-spacing:.18em;opacity:.6}
-
-  /* comparsa */
-  .appare{opacity:0;transform:translateY(24px);transition:opacity 1.1s ease, transform 1.1s ease}
-  .appare.vista{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.appare{opacity:1;transform:none;transition:none}}
+  @media (max-width:800px){
+    body{font-size:20px}
+    .rituali{grid-template-columns:1fr;grid-template-rows:48vh auto;grid-template-rows:48svh auto}
+    .scena{grid-column:1;grid-row:1}
+    .nomi{grid-row:2;justify-content:flex-start;padding:4vh 9vw 12vh}
+    .nomi button{font-size:2.7rem;width:100%}
+    .nota{margin-top:3vh}
+    .chi{grid-template-columns:1fr;min-height:0}
+    .chi img{height:135vw}
+    .chi>div{padding:12vh 9vw 14vh}
+  }
+  @media (prefers-reduced-motion:reduce){*,.js .appare{transition:none!important;animation:none!important}.js .appare{opacity:1;transform:none}.scena img{transform:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-<header class="barra" id="barra">
-  <a href="#inizio" aria-label="PĀUA, inizio"><img src="assets/wordmark.png" alt="PĀUA"></a>
-  <nav>
-    <a class="link-sec" href="#chi-sono">Chi sono</a>
-    <a class="link-sec" href="#rituali">Rituali</a>
-    <a class="link-sec" href="#prenota">Prenota</a>
-    <a class="bottone crema" href="https://ig.me/m/paua.rituals" target="_blank" rel="noopener">Prenota in DM</a>
-  </nav>
-</header>
+<div class="apertura" id="apertura">
+  <header class="inizio">
+    <h1 class="solo-voce">PĀUA, Rituals of Movement. Massaggi a domicilio a Bergamo</h1>
+    <video id="logo" src="assets/intro.mp4" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="invito"><p>Massaggi a casa tua, Bergamo</p><i aria-hidden="true"></i></div>
+  </header>
+  <section class="soglia"><h2><span class="riga">Prendersi cura di sé</span> <span class="riga">è un rituale.</span></h2></section>
+</div>
 
-<section class="intro" id="inizio">
-  <video src="assets/intro.mp4" autoplay muted playsinline preload="auto" poster="assets/logo.png" aria-label="Logo PĀUA animato"></video>
-  <p>Massaggi a domicilio a Bergamo e dintorni.<br><span class="sotto">Su appuntamento.</span></p>
-</section>
+<main>
+  <section class="rituali" aria-label="I rituali">
+    <div class="scena" aria-hidden="true">
+      <img class="viva" src="assets/foto/rituale_thai.jpg" alt="" style="object-position:45% 50%">
+      <img src="assets/foto/rituale_profondo.jpg" alt="" style="object-position:75% 50%">
+      <img src="assets/foto/rituale_relax.jpg" alt="" style="object-position:80% 20%">
+    </div>
+    <div class="nomi">
+      <div class="aperto"><h3><button aria-expanded="true" aria-controls="r1">Thai</button></h3><div class="riga-testo" id="r1"><p>Pressioni e allungamenti, per ritrovare mobilità.</p></div></div>
+      <div><h3><button aria-expanded="false" aria-controls="r2">Profondo</button></h3><div class="riga-testo" id="r2"><p>Manovre lente e mirate sulle tensioni.</p></div></div>
+      <div><h3><button aria-expanded="false" aria-controls="r3">Relax</button></h3><div class="riga-testo" id="r3"><p>Gesti fluidi, per lasciarsi andare.</p></div></div>
+      <p class="nota">60 minuti · 70 €<br>Buoni regalo disponibili</p>
+    </div>
+  </section>
 
-<section class="sezione" id="chi-sono">
-  <div class="chi">
-    <div class="foto appare"><img src="assets/foto/alessia.jpg" alt="Alessia" style="object-position:50% 30%"></div>
+  <section class="chi">
+    <img src="assets/foto/alessia_perfil.jpg" alt="Alessia di profilo" loading="lazy" width="1024" height="1536">
     <div class="appare">
-      <span class="etichetta">Chi sono</span>
-      <h2>Dietro PĀUA ci sono le mie <em>mani</em>.</h2>
-      <p>Sono Alessia. Il mio percorso nel mondo del benessere nasce nel 2019, con una formazione in chiromassaggio e fisiopatologia del dolore vertebrale in Spagna. Poi mi sono specializzata nel massaggio terapeutico thailandese a Chiang Mai, in Thailandia.</p>
-      <p>Anni di esperienza professionale, accompagnati dalla pratica dello yoga, della meditazione e dallo studio del corpo attraverso il movimento.</p>
-      <p>Da questo percorso nasce PĀUA: un modo di lavorare fondato sull'ascolto del corpo e della mente. Ogni trattamento, prima ancora di iniziare, nasce dall'ascolto.</p>
-      <p class="firma">Alessia</p>
+      <h2>Sono Alessia.<br>Dietro PĀUA <span class="riga">ci sono le mie mani.</span></h2>
+      <p>Dal 2019 studio il corpo: chiromassaggio e fisiopatologia del dolore vertebrale in Spagna, poi massaggio terapeutico thailandese a Chiang Mai.</p>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<section class="sezione rituali" id="rituali">
-  <div class="testa appare">
-    <span class="etichetta">I rituali</span>
-    <h2>Prendersi cura di sé è un <em>rituale</em>.</h2>
-    <p>Tre approcci, un unico punto di partenza: tu, e quello di cui hai bisogno.</p>
-  </div>
-  <div class="griglia">
-    <article class="rituale appare">
-      <div class="foto"><img src="assets/foto/relax.jpg" alt="Olio per il massaggio Relax" style="object-position:30% 60%"></div>
-      <span class="etichetta">Massaggio Relax</span>
-      <h3>Concederti una <em>pausa</em>.</h3>
-      <p>Un tocco avvolgente e movimenti fluidi, per rallentare e lasciarti andare. Il tempo, per una volta, si ferma.</p>
-    </article>
-    <article class="rituale appare">
-      <div class="foto"><img src="assets/foto/profondo.jpg" alt="Massaggio Profondo al collo"></div>
-      <span class="etichetta">Massaggio Profondo</span>
-      <h3>Ascoltare il corpo, con <em>attenzione</em>.</h3>
-      <p>Un lavoro più intenso e mirato sulle tensioni: trigger points e allungamenti passivi, nel rispetto dei tempi e della sensibilità di ogni persona.</p>
-    </article>
-    <article class="rituale appare">
-      <div class="foto"><img src="assets/foto/thai.jpg" alt="Massaggio Thai all'aperto, vicino al fiume" style="object-position:38% 50%"></div>
-      <span class="etichetta">Massaggio Thai</span>
-      <h3>Riscoprire il piacere del <em>movimento</em>.</h3>
-      <p>Pressioni e allungamenti guidati per favorire la mobilità, sciogliere le tensioni e ritrovare leggerezza. Un rituale che accompagna il corpo con lentezza e presenza.</p>
-    </article>
-  </div>
-</section>
+<a class="fisso" id="fisso" href="https://wa.me/message/WGCBXPYNHQSQH1" target="_blank" rel="noopener">Prenota</a>
 
-<section class="spazio">
-  <div class="foto appare"><img src="assets/foto/concha_velas.jpg" alt="Conchiglia di pāua e candele" style="object-position:62% 50%"></div>
-  <div class="testo appare">
-    <span class="etichetta">A casa tua</span>
-    <h2>Il tuo spazio. Il tuo <em>momento</em>.</h2>
-    <p>Un telo morbido, l'olio pronto, la luce che entra piano. Prima ancora del primo tocco c'è la cura per ogni dettaglio: preparare uno spazio accogliente e lasciare fuori, per un momento, la fretta.</p>
-    <p>Porto tutto il necessario direttamente da te.</p>
-  </div>
-</section>
-
-<section class="sezione passi" id="prenota">
-  <div class="testa appare">
-    <span class="etichetta">Come prenotare</span>
-    <h2>Tre semplici <em>passi</em>.</h2>
-  </div>
-  <div class="lista-passi">
-    <div class="passo appare">
-      <div class="linea"></div>
-      <span class="num">Passo 1</span>
-      <h3>Scrivimi in DM</h3>
-      <p>Mandami un messaggio su Instagram.</p>
-    </div>
-    <div class="passo appare">
-      <div class="linea"></div>
-      <span class="num">Passo 2</span>
-      <h3>Scegli il tuo massaggio</h3>
-      <p>Relax · Profondo · Thai.<br>Se hai dubbi, sono qui per ascoltarti.</p>
-    </div>
-    <div class="passo appare">
-      <div class="linea"></div>
-      <span class="num">Passo 3</span>
-      <h3>Fissiamo l'appuntamento</h3>
-      <p>Concordiamo giorno, orario e indirizzo.</p>
-    </div>
-  </div>
-  <div class="chiusura appare">
-    <h3>Al resto ci penso <em>io</em>.</h3>
-    <p>Il benessere arriva a casa tua.</p>
-    <a class="bottone petrolio" href="https://ig.me/m/paua.rituals" target="_blank" rel="noopener">Prenota in DM</a>
-  </div>
-</section>
-
-<footer class="contatto">
-  <img class="emblema appare" src="assets/emblema.png" alt="">
-  <h2 class="appare">Scrivimi, iniziamo a <em>conoscerci</em>.</h2>
-  <p class="dati appare">Bergamo e dintorni · A domicilio · Su appuntamento</p>
-  <a class="bottone crema appare" href="https://instagram.com/paua.rituals" target="_blank" rel="noopener">@paua.rituals</a>
-  <div class="piede">
-    <img src="assets/wordmark.png" alt="PĀUA – Rituals of Movement">
-    <small>© 2026 PĀUA · Bergamo</small>
-  </div>
+<footer class="contatto" id="prenota">
+  <p class="primo">Su appuntamento, a casa tua.<br>Bergamo e dintorni.</p>
+  <a class="prenota" href="https://wa.me/message/WGCBXPYNHQSQH1" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+  <a href="https://instagram.com/paua.rituals" target="_blank" rel="noopener">@paua.rituals</a>
+  <small>© 2026 PĀUA</small>
 </footer>
 
 <script>
-  const barra=document.getElementById('barra'), intro=document.getElementById('inizio');
-  const aggiorna=()=>barra.classList.toggle('piena', window.scrollY > intro.offsetHeight*0.6);
-  addEventListener('scroll',aggiorna,{passive:true}); aggiorna();
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vista');io.unobserve(e.target)}}),{threshold:.15});
+  const fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // colore di fondo legato allo scorrere
+  const ap=document.getElementById('apertura'), A=[0,83,105], B=[185,201,181];
+  const fra=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
+  let inAttesa=false;
+  const colora=()=>{inAttesa=false;const p=scrollY/innerHeight, c=fra(p,.24,.66), k=c*c*(3-2*c);
+    ap.style.setProperty('--fondo','rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*k))+')');
+    ap.style.setProperty('--logo',1-fra(p,.04,.26)); ap.style.setProperty('--frase',fra(p,.4,.68));};
+  addEventListener('scroll',()=>{if(!inAttesa){inAttesa=true;requestAnimationFrame(colora)}},{passive:true});
+  addEventListener('resize',colora); colora();
+  const fisso=document.getElementById('fisso'), fondo=document.getElementById('prenota');
+  const mostra=()=>fisso.classList.toggle('visibile',scrollY>innerHeight*.7&&fondo.getBoundingClientRect().top>innerHeight*.85);
+  addEventListener('scroll',mostra,{passive:true}); addEventListener('resize',mostra); mostra();
+  // chi preferisce meno movimento vede il logo già completo
+  const logo=document.getElementById('logo');
+  const immagine=()=>{const i=new Image();i.src='assets/logo_fermo.webp';i.alt='';i.className='logo-fermo';logo.replaceWith(i)};
+  if(fermo)immagine();else logo.play().catch(immagine);   // es. iPhone in risparmio energetico
+  // rituali
+  const voci=[...document.querySelectorAll('.nomi button')], foto=[...document.querySelectorAll('.scena img')];
+  const scegli=n=>voci.forEach((b,i)=>{b.setAttribute('aria-expanded',i===n);b.closest('.nomi>div').classList.toggle('aperto',i===n);foto[i].classList.toggle('viva',i===n)});
+  voci.forEach((b,i)=>b.addEventListener('click',()=>scegli(i)));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vista');io.unobserve(e.target)}}),{threshold:.2});
   document.querySelectorAll('.appare').forEach(el=>io.observe(el));
 </script>
 </body>
